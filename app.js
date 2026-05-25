@@ -1,31 +1,26 @@
 const express = require("express");
 const app = express();
+require("dotenv").config();
+const connectDB = require("./db/connect");
+const routes = require("./routes/routes");
 
 app.use(express.static("public"));
 app.use(express.json());
 
-app.get("/api/v1/tasks", (req, res) => {
-  res.send("hello world");
-});
-
-app.get("/api/v1/tasks/:id", (req, res) => {
-  res.send("getting single element");
-});
-
-app.post("/api/v1/tasks", (req, res) => {
-  res.send("postin ....");
-});
-
-app.patch("/api/v1/tasks/:id", (req, res) => {
-  res.send("updationg.....");
-});
-
-app.delete("/api/v1/tasks/:id", (req, res) => {
-  res.send("deleting....");
-});
+app.use("/api/v1/tasks", routes);
 
 const port = 3000;
 
-app.listen(port, () => {
-  console.log(`Server listening on port: ${port}`);
-});
+const start = async () => {
+  try {
+    await connectDB(process.env.MONGO_URI);
+    console.log("connected");
+    app.listen(port, () => {
+      console.log(`Server listening on port: ${port}`);
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+start();

@@ -8,10 +8,9 @@ inputForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const taskValue = taskInput.value;
 });
+const showTask = () => {};
 
 const createTask = () => {};
-
-const showTask = () => {};
 
 const updateTask = () => {};
 
